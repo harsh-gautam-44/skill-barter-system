@@ -1,121 +1,120 @@
 # Skill Barter System
 
-A full-stack MERN skill barter platform where users can offer skills, find matches, exchange sessions, earn credits, and chat in real time.
+A full-stack platform where users exchange skills with each other instead of paying for lessons — teach what you know, learn what you don't. Built with the MERN stack, featuring real-time chat, a weighted matching algorithm, gamification, and GitHub/LeetCode-based skill verification.
+
+**Live App:** [skill-barter-system-green.vercel.app](https://skill-barter-system-green.vercel.app)
+**Repository:** [github.com/harsh-gautam-44/skill-barter-system](https://github.com/harsh-gautam-44/skill-barter-system)
+
+> Demo login — Email: `aisha.raman@example.com` · Password: `Demo@1234`
+> *(Backend runs on a free-tier instance and may take ~50 seconds to wake up on first load.)*
+
+---
+
+## Features
+
+- **Authentication** — JWT-based auth with refresh token rotation
+- **Profiles** — skill autocomplete, profile completeness indicator
+- **Smart Matching** — weighted algorithm scoring skill overlap (35%), experience (20%), availability (20%), rating (15%), and response rate (10%)
+- **Real-Time Chat** — Socket.io powered messaging with unread badges
+- **Sessions** — book, accept, complete, cancel, or dispute skill-exchange sessions
+- **Skill Verification** — connects to GitHub and LeetCode to verify claimed skills automatically
+- **Gamification** — XP, levels, and badges to reward engagement
+- **Notifications** — real-time in-app notification center
+- **Reviews & Ratings** — post-session feedback system
+- **Credit Economy** — earn and spend credits for sessions
+- **Search & Discovery** — find members by name or skill across the platform
+- **Public Profiles** — shareable profile pages for each user
+
+---
 
 ## Tech Stack
 
-- **Frontend:** React.js (Vite), React Router DOM v6, Redux Toolkit, Socket.io-client
-- **Backend:** Node.js, Express.js, MongoDB, Mongoose, Socket.io
-- **Auth:** JWT (access + refresh tokens)
-- **File Upload:** Multer
-- **Jobs:** Agenda.js
-- **Email:** Nodemailer + Mailtrap (dev)
+**Frontend:** React (Vite), Redux Toolkit, Context API, React Router DOM v6
+**Backend:** Node.js, Express, MongoDB Atlas, Mongoose
+**Real-time:** Socket.io
+**Auth:** JWT with refresh token rotation
+**Other:** Multer (file uploads), Agenda.js (scheduled reminder emails), OpenAI embeddings (AI-assisted matching)
 
-## Project Structure
+**Deployment:** Frontend on Vercel · Backend on Render · Database on MongoDB Atlas
 
-```
-skill-barter/
-├── client/          # React frontend (Vite)
-├── server/          # Express backend
-├── .kiro/           # Kiro configuration and steering files
-└── package.json     # Root package.json for running both apps
-```
+---
 
-## Getting Started
+## Screenshots
 
-### Prerequisites
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
 
-- Node.js (v18 or higher)
-- MongoDB (local or Atlas)
-- npm or yarn
+### Feed — Discover Members
+![Feed](screenshots/feed.png)
 
-### Installation
+### Matches
+![Matches](screenshots/matches.png)
 
-1. Clone the repository
-2. Install all dependencies:
+### Profile
+![Profile](screenshots/profile.png)
 
-```bash
-npm run install:all
-```
+### Skill Verification
+![Verify Skills](screenshots/verify.png)
 
-Or install manually:
+---
+
+## Running Locally
+
+**Prerequisites:** Node.js, npm, a MongoDB Atlas connection string
 
 ```bash
-# Install root dependencies
+# Clone the repo
+git clone https://github.com/harsh-gautam-44/skill-barter-system.git
+cd skill-barter-system
+
+# Install backend dependencies
+cd server
 npm install
 
-# Install client dependencies
-cd client
-npm install
-
-# Install server dependencies
-cd ../server
+# Install frontend dependencies
+cd ../client
 npm install
 ```
 
-### Environment Variables
+Create a `.env` file in `server/` with:
+```
+PORT=5000
+NODE_ENV=development
+MONGO_URI=your_mongodb_connection_string
+JWT_ACCESS_SECRET=your_secret
+JWT_REFRESH_SECRET=your_secret
+JWT_ACCESS_EXPIRY=15m
+JWT_REFRESH_EXPIRY=7d
+CLIENT_URL=http://localhost:5173
+```
 
-#### Client (.env in client/)
+Create a `.env` file in `client/` with:
 ```
 VITE_API_URL=http://localhost:5000/api
 VITE_SOCKET_URL=http://localhost:5000
 ```
 
-#### Server (.env in server/)
-```
-PORT=5000
-NODE_ENV=development
-MONGO_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/skillbarter
-JWT_ACCESS_SECRET=your_access_secret_here
-JWT_REFRESH_SECRET=your_refresh_secret_here
-JWT_ACCESS_EXPIRY=15m
-JWT_REFRESH_EXPIRY=7d
-CLIENT_URL=http://localhost:5173
-MAIL_HOST=smtp.mailtrap.io
-MAIL_PORT=2525
-MAIL_USER=your_mailtrap_user
-MAIL_PASS=your_mailtrap_pass
-```
-
-### Running the Application
-
-**Development mode (runs both client and server):**
+Run both servers:
 ```bash
+# Terminal 1 — backend
+cd server
+npm start
+
+# Terminal 2 — frontend
+cd client
 npm run dev
 ```
 
-**Run separately:**
+The app will be available at `http://localhost:5173`.
 
-Terminal 1 (Backend):
-```bash
-npm run server
-```
+---
 
-Terminal 2 (Frontend):
-```bash
-npm run client
-```
+## Architecture Notes
 
-The application will be available at:
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:5000/api
+Skills are stored as objects (`{ name, verified, verifiedBy, verificationData, _id }`) rather than plain strings, to support per-skill verification tracking. A shared utility (`extractSkillNames()`) is used consistently across the frontend and backend wherever skill names need to be displayed or compared, keeping skill-handling logic centralized and consistent.
 
-### Building for Production
+---
 
-```bash
-npm run build
-```
+## Author
 
-## Development Guidelines
-
-- All React/JSX files go in `client/src/`
-- All Express/Node files go in `server/`
-- Client and server have separate `package.json` files
-- No cross-imports between client and server
-- Communication only via HTTP/WebSocket APIs
-
-See `.kiro/steering/conventions.md` and `.kiro/steering/project-structure.md` for detailed coding conventions.
-
-## License
-
-ISC
+Built by **Harsh Gautam** as a portfolio project.
