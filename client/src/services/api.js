@@ -49,6 +49,7 @@ export const apiFetch = async (endpoint, options = {}, isRetry = false) => {
       ...options.headers,
     },
     credentials: 'include',   // always send cookies (refresh token)
+    signal: options.signal,   // support AbortController for timeouts
     ...options,
   })
 
